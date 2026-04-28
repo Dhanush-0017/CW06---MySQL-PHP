@@ -1,0 +1,80 @@
+================================================================
+CW-06 SQL NOTES — Dhanush Nagarajan (dnagarajan1)
+Web Programming — codd.cs.gsu.edu
+================================================================
+
+----------------------------------------------------------------
+STEP 1: Connection test
+----------------------------------------------------------------
+ssh dnagarajan1@codd.cs.gsu.edu
+mysql -u dnagarajan1 -p
+SHOW DATABASES;
+USE dnagarajan1;
+SHOW TABLES;
+
+----------------------------------------------------------------
+STEP 2: Table creation (employees)
+----------------------------------------------------------------
+DROP TABLE IF EXISTS employees;
+
+CREATE TABLE employees (
+    emp_id          INT AUTO_INCREMENT PRIMARY KEY,
+    emp_name        VARCHAR(100) NOT NULL,
+    job_name        VARCHAR(50)  NOT NULL,
+    salary          DECIMAL(10,2) NOT NULL,
+    hire_date       DATE         NOT NULL,
+    department_id   INT          NOT NULL,
+    department_name VARCHAR(50)  NOT NULL
+);
+
+----------------------------------------------------------------
+STEP 2: Sample data
+----------------------------------------------------------------
+INSERT INTO employees
+    (emp_name, job_name, salary, hire_date, department_id, department_name)
+VALUES
+    ('Alice Johnson', 'Software Engineer', 75000.00, '2022-05-14', 10, 'Engineering'),
+    ('Brian Lee',     'Data Analyst',      62000.50, '2023-01-09', 20, 'Analytics'),
+    ('Carla Mendez',  'HR Specialist',     58000.00, '2021-09-23', 30, 'Human Resources'),
+    ('David Kim',     'Software Engineer', 82000.75, '2020-11-02', 10, 'Engineering');
+
+----------------------------------------------------------------
+STEP 2: Required queries
+----------------------------------------------------------------
+
+-- (a) SELECT with WHERE and ORDER BY
+SELECT emp_name, job_name, salary
+FROM employees
+WHERE salary > 60000
+ORDER BY salary DESC;
+
+-- (b) Aggregate query (COUNT, AVG, MAX)
+SELECT
+    COUNT(*)   AS total_employees,
+    AVG(salary) AS average_salary,
+    MAX(salary) AS highest_salary,
+    MIN(salary) AS lowest_salary
+FROM employees;
+
+-- (c) GROUP BY query
+SELECT department_name,
+       COUNT(*)    AS headcount,
+       AVG(salary) AS avg_dept_salary
+FROM employees
+GROUP BY department_name
+ORDER BY avg_dept_salary DESC;
+
+----------------------------------------------------------------
+STEP 3: Verification queries (used by PHP CRUD)
+----------------------------------------------------------------
+SELECT * FROM employees ORDER BY emp_id DESC;
+SELECT COUNT(*) FROM employees;
+
+----------------------------------------------------------------
+NOTES
+----------------------------------------------------------------
+- Used DECIMAL(10,2) for salary to avoid FLOAT rounding errors.
+- emp_id is AUTO_INCREMENT PRIMARY KEY — never inserted manually.
+- All NOT NULL columns enforce data integrity at the DB level.
+- All PHP CRUD operations use prepared statements with bind_param.
+- All SELECT output is escaped with htmlspecialchars() before display.

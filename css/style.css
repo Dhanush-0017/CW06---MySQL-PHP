@@ -1,0 +1,252 @@
+/* =====================================================================
+   CW-06 — Employee Management System
+   External stylesheet (required by assignment)
+   Author: Dhanush Nagarajan
+   ===================================================================== */
+
+/* ---- Reset + base ---------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 Helvetica, Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---- Layout ---------------------------------------------------------- */
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+}
+
+header {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 1rem;
+}
+
+header.hero {
+    text-align: center;
+    border-bottom: none;
+    padding: 2rem 1rem 1rem;
+}
+
+h1 {
+    margin: 0 0 .25rem 0;
+    font-size: 1.85rem;
+    color: #111827;
+}
+
+h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+    color: #1f2937;
+}
+
+.subtitle {
+    margin: 0;
+    color: #6b7280;
+    font-size: .95rem;
+}
+
+footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+    color: #9ca3af;
+    font-size: .85rem;
+    text-align: center;
+}
+
+/* ---- Cards ----------------------------------------------------------- */
+.card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04),
+                0 4px 12px rgba(15, 23, 42, .03);
+}
+
+/* ---- Buttons / nav --------------------------------------------------- */
+.nav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.nav-btn {
+    display: inline-block;
+    padding: .55rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: .95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .05s ease;
+}
+
+.nav-btn:hover { background: #f9fafb; border-color: #9ca3af; text-decoration: none; }
+.nav-btn:active { transform: translateY(1px); }
+
+.nav-btn.primary {
+    background: #1d4ed8;
+    color: #ffffff;
+    border-color: #1d4ed8;
+}
+.nav-btn.primary:hover { background: #1e40af; border-color: #1e40af; }
+
+.nav-btn.danger {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
+.nav-btn.danger:hover { background: #b91c1c; border-color: #b91c1c; }
+
+.nav-btn.ghost {
+    background: transparent;
+    color: #4b5563;
+    border-color: #e5e7eb;
+}
+
+/* ---- Alerts ---------------------------------------------------------- */
+.alert {
+    padding: .85rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    border: 1px solid transparent;
+    font-size: .95rem;
+}
+
+.alert.success {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+.alert.error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.alert.info {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e40af;
+}
+
+.alert-link {
+    margin-left: .75rem;
+    font-weight: 600;
+}
+
+/* ---- Forms ----------------------------------------------------------- */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 1.25rem;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    font-size: .9rem;
+    font-weight: 500;
+    color: #374151;
+    gap: .35rem;
+}
+
+.form-grid input {
+    padding: .55rem .7rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: .95rem;
+    font-family: inherit;
+    background: #ffffff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.form-grid input:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, .15);
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding-top: .25rem;
+}
+
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Tables ---------------------------------------------------------- */
+.table-wrap { overflow-x: auto; }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+}
+
+.data-table thead th {
+    text-align: left;
+    padding: .65rem .75rem;
+    background: #f3f4f6;
+    color: #374151;
+    font-weight: 600;
+    border-bottom: 2px solid #e5e7eb;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.data-table tbody td {
+    padding: .65rem .75rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1f2937;
+}
+
+.data-table tbody tr:hover { background: #f9fafb; }
+
+/* ---- Pick list (used on update page) -------------------------------- */
+.pick-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .35rem;
+}
+
+.pick-list li a {
+    display: block;
+    padding: .5rem .75rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #f9fafb;
+    color: #1f2937;
+}
+
+.pick-list li a:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    text-decoration: none;
+}
+
+.muted { color: #6b7280; font-size: .9rem; }
